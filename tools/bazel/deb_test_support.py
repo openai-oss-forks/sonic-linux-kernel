@@ -10,6 +10,7 @@ def write_deb(path, package=None, architecture=None, version="6.12.94-1"):
     with tempfile.TemporaryDirectory() as temporary:
         root = Path(temporary)
         (root / "DEBIAN").mkdir()
+        (root / "DEBIAN").chmod(0o755)  # dpkg-deb rejects 0700 under a private umask.
         (root / "DEBIAN/control").write_text(
             f"Package: {package or name}\nVersion: {version}\nArchitecture: {architecture or binary_arch}\n"
             "Maintainer: Kernel contract tests <test@example.invalid>\nDescription: Kernel package contract fixture\n")
